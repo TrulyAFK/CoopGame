@@ -1,5 +1,6 @@
 using System;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerControler : NetworkBehaviour
@@ -15,6 +16,12 @@ public class PlayerControler : NetworkBehaviour
     [SerializeField]
     private AnimationEvents m_animationEvents;
     private bool m_isInteracting;
+
+    [SerializeField]
+    private GameObject m_axeModel,m_pickaxeModel,m_woodModel,m_stoneModel;
+    private NetworkVariable<ulong> m_heldNetworkObjectID = new(ulong.MaxValue);
+    private NetworkVariable<ObjectType> m_heldObjectType = new(ObjectType.None);
+
     private void OnEnable()
     {
         m_playerInput.OnPickUpPressed+=HandlePickUpPressed;
@@ -34,20 +41,40 @@ public class PlayerControler : NetworkBehaviour
     {
         base.OnNetworkSpawn();
         m_interactionDetector.Initialize(IsOwner);
+        m_heldObjectType.OnValueChanged+=HandleHeldItemChange;
+        HandleItemOnJoin();
         if (IsOwner)
         {
+            requestDropServerRpc();
             m_animationEvents.OnInteract+=HandleInteractionAction;
             m_animationEvents.OnAnimationDone+=HandleAnimationDone;
         }
     }
+
     public override void OnNetworkDespawn()
     {
+        m_heldObjectType.OnValueChanged-=HandleHeldItemChange;
         if (IsOwner)
         {
+            requestDropServerRpc();
             m_animationEvents.OnInteract-=HandleInteractionAction;
             m_animationEvents.OnAnimationDone-=HandleAnimationDone;
         }
         base.OnNetworkDespawn();
+    }
+    private void HandleItemOnJoin()
+    {
+        if (m_heldObjectType.Value != ObjectType.None)
+        {
+            HandleHeldItemChange(ObjectType.None,m_heldObjectType.Value);
+        }
+    }
+    private void HandleHeldItemChange(ObjectType previousValue, ObjectType newValue)
+    {
+        m_axeModel.SetActive(newValue == ObjectType.Axe);
+        m_pickaxeModel.SetActive(newValue==ObjectType.PickAxe);
+        m_woodModel.SetActive(newValue==ObjectType.Wood);
+        m_stoneModel.SetActive(newValue==ObjectType.Stone);
     }
 
     private void HandleInteractionAction()
@@ -63,8 +90,44 @@ public class PlayerControler : NetworkBehaviour
         if(!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(networkObjectId,out NetworkObject target)){return;}
         if(!target.TryGetComponent(out PickableBase pickableItem)){return;}
         if(!pickableItem.CanBePickedUp){return;}
+        if (m_heldObjectType.Value != ObjectType.None)
+        {
+            DropCurrentItem();
+        }
+        if(pickableItem is PickableTool)
+        {
+            m_heldNetworkObjectID.Value = networkObjectId;
+        }
+        m_heldObjectType.Value = pickableItem.objectType;
         pickableItem.PickUp();
 
+    }
+    private void DropCurrentItem()
+    {
+        if(!IsServer){return;}
+        if (m_heldObjectType.Value == ObjectType.None)
+        {
+            m_heldNetworkObjectID.Value = ulong.MaxValue;
+            return;
+        }
+        if(m_heldObjectType.Value is ObjectType.Axe or ObjectType.PickAxe)
+        {
+            if(NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(m_heldNetworkObjectID.Value,out NetworkObject target))
+            {
+                if(target.TryGetComponent(out PickableTool pickableItem))
+                {
+                    pickableItem.Drop(transform.position);
+                }
+            }
+        }
+        m_heldObjectType.Value=ObjectType.None;
+        m_heldNetworkObjectID.Value=ulong.MaxValue;
+
+    }
+    [Rpc(SendTo.Server)]
+    private void requestDropServerRpc()
+    {
+        DropCurrentItem();
     }
 
     private void HandleAnimationDone()

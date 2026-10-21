@@ -398,6 +398,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &140074112 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -7436483704210728546, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+  m_PrefabInstance: {fileID: 1462632346}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
+--- !u!114 &187928758 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5351347036062754345, guid: 0f593c205eb9e5a48825e85731d1f215, type: 3}
+  m_PrefabInstance: {fileID: 1612094483}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
 --- !u!1001 &194865577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1975,6 +1997,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 55.601
       objectReference: {fileID: 0}
+    - target: {fileID: 6220361790599031166, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+      propertyPath: m_componentController
+      value: 
+      objectReference: {fileID: 140074112}
+    - target: {fileID: 7369594761497153532, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7369594761497153532, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3469151476
+      objectReference: {fileID: 0}
+    - target: {fileID: 7369594761497153532, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7369594761497153532, guid: 0d813fa26ac4fa24889ecc38506d5edd, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1283949925
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2261,6 +2303,10 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 1422647558
       objectReference: {fileID: 0}
+    - target: {fileID: 4938185821287901581, guid: 0f593c205eb9e5a48825e85731d1f215, type: 3}
+      propertyPath: m_componentController
+      value: 
+      objectReference: {fileID: 187928758}
     - target: {fileID: 7150301565930258685, guid: 0f593c205eb9e5a48825e85731d1f215, type: 3}
       propertyPath: m_Name
       value: axe

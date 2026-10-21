@@ -42,4 +42,5 @@ public abstract class PickableBase : NetworkBehaviour, IInteractable
             m_outline.ToggleOutline(isSelected);
         }
     }
+    
 }
