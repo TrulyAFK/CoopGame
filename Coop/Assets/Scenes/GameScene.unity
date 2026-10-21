@@ -1785,6 +1785,22 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 2492180509
       objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 37439179
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2016917010
+      objectReference: {fileID: 0}
     - target: {fileID: 5127384196278506619, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
       propertyPath: Components.Array.data[0].name
       value: Rock (1) (Capsule Collider)
@@ -2714,6 +2730,22 @@ PrefabInstance:
     - target: {fileID: 3637590793211655720, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 2492180509
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 307951006
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4365396606670460090, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2016917010
       objectReference: {fileID: 0}
     - target: {fileID: 5127384196278506619, guid: 28ea3d07c5fa049479b7b6f4f3acc6c8, type: 3}
       propertyPath: Components.Array.data[0].name
