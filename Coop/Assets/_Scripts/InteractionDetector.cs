@@ -7,7 +7,7 @@ public class InteractionDetector : MonoBehaviour
     [SerializeField] private float m_detectionAngle=60f;
     [SerializeField] private LayerMask m_pickupLayer;
     private IInteractable m_closetInteractable;
-    public IInteractable ClosetInteractable =>m_closetInteractable;
+    public IInteractable ClosestInteractable =>m_closetInteractable;
     private bool m_isOwner;
     public void Initialize(bool IsOwner){m_isOwner=IsOwner;}
     private void Update()

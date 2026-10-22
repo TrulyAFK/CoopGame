@@ -193,6 +193,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   m_outline: {fileID: 2130172917350043164}
   m_objectType: 1
+  m_componentController: {fileID: -5351347036062754345}
 --- !u!114 &-4695084191098365011
 MonoBehaviour:
   m_ObjectHideFlags: 0

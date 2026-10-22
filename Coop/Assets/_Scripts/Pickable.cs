@@ -32,7 +32,7 @@ public abstract class PickableBase : NetworkBehaviour, IInteractable
     {
         if(!IsServer){return;}
         m_isAvailable.Value=false;
-        
+        onPickUP();
     }
     protected abstract void onPickUP();
     public void ToggleSelection(bool isSelected)

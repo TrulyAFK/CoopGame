@@ -85,6 +85,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6188483390641263420}
   m_SourcePrefab: {fileID: 100100000, guid: c2a50eaa6a1209144a99fc9c60fbe155, type: 3}
+--- !u!23 &325638489449497083 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: c2a50eaa6a1209144a99fc9c60fbe155, type: 3}
+  m_PrefabInstance: {fileID: 1388643443650567551}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1499640022579214996 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c2a50eaa6a1209144a99fc9c60fbe155, type: 3}
@@ -172,16 +177,16 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   StartEnabled: 1
   Components:
-  - name: 
+  - name: Tree (Mesh Renderer)
     InvertEnabled: 0
     EnableDelay: 0
     DisableDelay: 0
-    Component: {fileID: 0}
-  - name: 
+    Component: {fileID: 325638489449497083}
+  - name: Tree (Capsule Collider)
     InvertEnabled: 0
     EnableDelay: 0
     DisableDelay: 0
-    Component: {fileID: 0}
+    Component: {fileID: 3966835399134647528}
 --- !u!82 &2983450806548147945
 AudioSource:
   m_ObjectHideFlags: 0
@@ -323,8 +328,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   m_selectionOutline: {fileID: 1393519534522577886}
   m_componentController: {fileID: 2264181645911052689}
-  m_toolTypeRequired: 00000000
+  m_toolTypeRequired: 01000000
   m_producedObjectType: 3
   m_amountToSpawn: 3
-  m_itemsAudio: {fileID: -3441316878846746971}
   m_interactAnimation: {fileID: 2083630962927869849}
+  m_itemsAudio: {fileID: -3441316878846746971}

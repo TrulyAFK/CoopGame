@@ -1,6 +1,4 @@
-using System;
 using Unity.Netcode;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerControler : NetworkBehaviour
@@ -15,7 +13,7 @@ public class PlayerControler : NetworkBehaviour
     private Animator m_animator;
     [SerializeField]
     private AnimationEvents m_animationEvents;
-    private bool m_isInteracting;
+    private bool m_isInteracting,m_isChopping;
 
     [SerializeField]
     private GameObject m_axeModel,m_pickaxeModel,m_woodModel,m_stoneModel;
@@ -25,17 +23,30 @@ public class PlayerControler : NetworkBehaviour
     private void OnEnable()
     {
         m_playerInput.OnPickUpPressed+=HandlePickUpPressed;
+        m_playerInput.OnInteractPressed+=HandleActionPressed;
     }
     private void OnDisable()
     {
         m_playerInput.OnPickUpPressed-=HandlePickUpPressed;
+        m_playerInput.OnInteractPressed-=HandleActionPressed;
     }
+
     private void HandlePickUpPressed()
     {
         if(m_isInteracting){return;}
-        if(m_interactionDetector.ClosetInteractable==null){return;}
+        if(m_interactionDetector.ClosestInteractable==null){return;}
         m_animator.SetBool("Interact",true);
         m_isInteracting=true;
+    }
+    private void HandleActionPressed()
+    {
+        if(!IsOwner){return;}
+        if(m_isChopping||m_isInteracting){return;}
+        if(m_heldObjectType.Value is ObjectType.Axe or ObjectType.PickAxe)
+        {
+            m_isChopping=true;
+            m_animator.SetTrigger("Chop");
+        }
     }
     public override void OnNetworkSpawn()
     {
@@ -48,10 +59,29 @@ public class PlayerControler : NetworkBehaviour
             requestDropServerRpc();
             m_animationEvents.OnInteract+=HandleInteractionAction;
             m_animationEvents.OnAnimationDone+=HandleAnimationDone;
+            m_animationEvents.OnChop += HandleChopAction;
         }
     }
+    private void HandleChopAction()
+    {
+        if(m_heldObjectType.Value is ObjectType.Axe or ObjectType.PickAxe)
+        {
+            if(m_interactionDetector.ClosestInteractable is ResourceNode)
+            {
+                RequestResourceNodeInteractionServerRpc(
+                    m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+            }
+        }
+    }
+    [Rpc(SendTo.Server)]
+    private void RequestResourceNodeInteractionServerRpc(ulong networkObjectId)
+    {
+        if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(networkObjectId, out NetworkObject target)){return;}
+        if (!target.TryGetComponent(out ResourceNode node)){return;}
+        node.Harvest(m_heldObjectType.Value);
+    }
 
-    public override void OnNetworkDespawn()
+    public override void OnNetworkPreDespawn()
     {
         m_heldObjectType.OnValueChanged-=HandleHeldItemChange;
         if (IsOwner)
@@ -59,8 +89,9 @@ public class PlayerControler : NetworkBehaviour
             requestDropServerRpc();
             m_animationEvents.OnInteract-=HandleInteractionAction;
             m_animationEvents.OnAnimationDone-=HandleAnimationDone;
+            m_animationEvents.OnChop -= HandleChopAction;
         }
-        base.OnNetworkDespawn();
+        base.OnNetworkPreDespawn();
     }
     private void HandleItemOnJoin()
     {
@@ -79,9 +110,9 @@ public class PlayerControler : NetworkBehaviour
 
     private void HandleInteractionAction()
     {
-        if(m_interactionDetector.ClosetInteractable is PickableBase)
+        if(m_interactionDetector.ClosestInteractable is PickableBase)
         {
-            RequestPickUPServerRpc(m_interactionDetector.ClosetInteractable.NetworkObject.NetworkObjectId);
+            RequestPickUPServerRpc(m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
         }
     }
     [Rpc(SendTo.Server)]
@@ -133,12 +164,17 @@ public class PlayerControler : NetworkBehaviour
     private void HandleAnimationDone()
     {
         m_isInteracting=false;
+        m_isChopping=false;
     }
 
     private void Update()
     {
         if (!IsOwner){return;}
         Vector2 movementInput = m_playerInput.MovementInput;
+        if (m_isChopping || m_isInteracting)
+        {
+            movementInput=Vector2.zero;
+        }
         m_agentMover.Move(movementInput);
     }
 }
