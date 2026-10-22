@@ -1,0 +1,14 @@
+using Unity.Netcode;
+using UnityEngine;
+
+public class ResourceSpawner : NetworkBehaviour
+{
+    [SerializeField] private NetworkObject m_woodPrefab, m_stonePrefab;
+    public void SpawnResource(ObjectType type, Vector3 pos)
+    {
+        if(!IsServer){return;}
+        NetworkObject resource = type == ObjectType.Wood ? m_woodPrefab:m_stonePrefab;
+        GameObject instance = Instantiate(resource.gameObject,pos,Quaternion.Euler(0,UnityEngine.Random.Range(0,360),0));
+        instance.GetComponent<NetworkObject>().Spawn();
+    }
+}
